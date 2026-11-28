@@ -1,20 +1,18 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+This design implements a synchronous **MM:SS digital stopwatch (00:00 to 59:59)** in Verilog targeting the Tiny Tapeout SKY130A shuttle.
+
+- **Clock Divider:** Scales the 10 MHz system clock down to a 1 Hz tick using a 24-bit counter (`div_limit = 9,999,999`). Two auxiliary modes (`fast_10x` and `sim_mode`) reduce the division ratio for hardware demonstrations and RTL/gate-level verification.
+- **BCD Counter Chain:** Four cascaded 4-bit BCD registers (`sec_ones`, `sec_tens`, `min_ones`, `min_tens`) implement modulo-60 counting for seconds and minutes.
+- **Time-Division Multiplexing:** To drive all four digits over a single 7-segment display, each second is split into four equal time slots (`t_q1`–`t_q3`). The decimal point (`uo_out`) acts as a unit indicator (lit during minutes, off during seconds).
 
 ## How to test
 
-Explain how to use your project
+1. Assert `rst_n = 0` and release to `1` to clear the registers to `00:00`.
+2. Set `ui_in[0] = 1` to start counting.
+3. Observe `uo_out[6:0]`: the two minutes digits appear during the first half of each second with the decimal point (`uo_out[7]`) active, followed by the two seconds digits with the decimal point off.
+4. Set `ui_in[0] = 0` to pause, or pulse `ui_in[1] = 1` to reset to `00:00`.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+No external components are required; the circuit interfaces directly with the on-board 7-segment display and DIP switches of the Tiny Tapeout demo board.
