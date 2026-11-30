@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Digital Stopwatch (00:00-59:59)"
-  author:       "Artemis Gouvi"
+  author:       "Artemis Gkouvi"
   discord:      ""
   description:  "Synchronous MM:SS BCD stopwatch (00:00 to 59:59) with 10 MHz clock divider and time-multiplexed 7-segment display output."
   language:     "Verilog"
