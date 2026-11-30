@@ -3,7 +3,7 @@
 # Tiny Tapeout SKY130A — Digital Stopwatch (`00:00` – `59:59`)
 
 - **Top-level module:** `tt_um_artemisgouvi_stopwatch`
-- **Author:** Artemis Gouvi
+- **Author:** Artemis Gκouvi
 - **Target Technology:** SkyWater 130nm (`SKY130A`) — 1×1 Tile (`10 MHz` clock)
 
 ## Overview
